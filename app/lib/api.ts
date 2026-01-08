@@ -25,6 +25,17 @@ export async function apiJson<T>(path: string, init: RequestInit = {}): Promise<
   return (await res.json()) as T;
 }
 
+export async function apiPatchJson<T>(
+  path: string,
+  body: unknown,
+  init: RequestInit = {}
+): Promise<T> {
+  const headers = new Headers(init.headers);
+  headers.set("Content-Type", "application/json");
+  return apiJson<T>(path, { ...init, method: "PATCH", headers, body: JSON.stringify(body) });
+}
+
+
 export async function apiPostJson<T>(
   path: string,
   body: unknown,
